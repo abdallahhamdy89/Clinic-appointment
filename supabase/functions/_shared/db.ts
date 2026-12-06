@@ -111,10 +111,13 @@ export class SupabaseAdapter implements EngineAdapter {
 // Context loading
 // ---------------------------------------------------------------------------
 export async function loadClinicContext(db: Db, clinicId: string): Promise<ClinicContext | null> {
-  const [{ data: c }, { data: s }] = await Promise.all([
+  const [{ data: c, error: ce }, { data: s, error: se }] = await Promise.all([
     db.from('clinics').select('id, name, name_ar, timezone, default_locale, plan_code, plans(features)').eq('id', clinicId).maybeSingle(),
     db.from('clinic_settings').select('*').eq('clinic_id', clinicId).maybeSingle(),
   ])
+  // A query failure must surface as an error, not look like "clinic does not exist".
+  if (ce) throw new Error(`clinics query failed: ${ce.message}`)
+  if (se) throw new Error(`clinic_settings query failed: ${se.message}`)
   if (!c) return null
   const lang = (s?.whatsapp_language ?? c.default_locale ?? 'ar') as 'ar' | 'en'
   // deno-lint-ignore no-explicit-any
@@ -127,10 +130,12 @@ export async function loadClinicContext(db: Db, clinicId: string): Promise<Clini
 }
 
 export async function loadProviderConfig(db: Db, clinicId: string): Promise<ProviderConfig | null> {
-  const [{ data: cfg }, { data: sec }] = await Promise.all([
+  const [{ data: cfg, error: ce }, { data: sec, error: se }] = await Promise.all([
     db.from('clinic_whatsapp_configs').select('*').eq('clinic_id', clinicId).maybeSingle(),
     db.from('clinic_whatsapp_secrets').select('access_token').eq('clinic_id', clinicId).maybeSingle(),
   ])
+  if (ce) throw new Error(`clinic_whatsapp_configs query failed: ${ce.message}`)
+  if (se) throw new Error(`clinic_whatsapp_secrets query failed: ${se.message}`)
   if (!cfg || !cfg.is_active) return null
   return {
     provider: cfg.provider, phoneNumberId: cfg.phone_number_id, accessToken: sec?.access_token ?? null,
@@ -153,6 +158,12 @@ export async function drainOutboundQueue(db: Db, opts: { clinicId?: string | nul
   const result: DrainResult = { processed: 0, sent: 0, failed: 0, errors: [] }
   const { data: jobs, error } = await db.rpc('claim_outbound_jobs', { p_limit: opts.limit ?? 20, p_clinic_id: opts.clinicId ?? null })
   if (error) throw error
+  // Marks a job failed and records why; a failing fail_outbound_job call is itself reported so jobs never get stuck silently.
+  const fail = async (jobId: string, reason: string, retryable: boolean) => {
+    const { error: e } = await db.rpc('fail_outbound_job', { p_job_id: jobId, p_error: reason, p_retryable: retryable })
+    result.failed++
+    result.errors.push(e ? `${reason} (fail_outbound_job: ${e.message})` : reason)
+  }
   const ctxCache = new Map<string, { ctx: ClinicContext | null; provider: ProviderConfig | null }>()
 
   for (const job of jobs ?? []) {
@@ -164,20 +175,18 @@ export async function drainOutboundQueue(db: Db, opts: { clinicId?: string | nul
         ctxCache.set(job.clinic_id, entry)
       }
       if (!entry.ctx || !entry.provider) {
-        await db.rpc('fail_outbound_job', { p_job_id: job.id, p_error: 'whatsapp_not_configured', p_retryable: false })
-        result.failed++
+        await fail(job.id, entry.ctx ? 'whatsapp_not_configured' : 'clinic_not_found', false)
         continue
       }
       const { data: msg } = await db.from('whatsapp_messages').select('*, conversation:whatsapp_conversations(id, phone, patient_id, state)').eq('id', job.message_id).single()
-      if (!msg) { await db.rpc('fail_outbound_job', { p_job_id: job.id, p_error: 'message missing', p_retryable: false }); result.failed++; continue }
+      if (!msg) { await fail(job.id, 'message missing', false); continue }
 
       let body: string = msg.body
       let templateParams: string[] | null = null
       if (msg.kind === 'reminder' && msg.appointment_id) {
         const { data: a } = await db.from('appointments').select(APPT_SELECT + ', patient:patients(full_name, preferred_language)').eq('id', msg.appointment_id).single()
         if (!a || !['scheduled', 'pending_confirmation', 'confirmed'].includes(a.status) || new Date(a.starts_at) < new Date()) {
-          await db.rpc('fail_outbound_job', { p_job_id: job.id, p_error: 'appointment no longer active', p_retryable: false })
-          result.failed++
+          await fail(job.id, 'appointment no longer active', false)
           continue
         }
         const summary = toSummary(a)
@@ -205,15 +214,11 @@ export async function drainOutboundQueue(db: Db, opts: { clinicId?: string | nul
         }
         result.sent++
       } else {
-        await db.rpc('fail_outbound_job', { p_job_id: job.id, p_error: sent.error, p_retryable: sent.retryable })
-        result.failed++
-        result.errors.push(sent.error)
+        await fail(job.id, sent.error, sent.retryable)
       }
     } catch (e) {
       const m = (e as Error).message ?? String(e)
-      await db.rpc('fail_outbound_job', { p_job_id: job.id, p_error: m, p_retryable: true }).catch(() => {})
-      result.failed++
-      result.errors.push(m)
+      await fail(job.id, m, true).catch(() => { result.failed++; result.errors.push(m) })
     }
   }
   return result

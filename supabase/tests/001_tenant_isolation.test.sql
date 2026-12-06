@@ -1,7 +1,7 @@
 -- pgTAP tests: tenant isolation, authorization and appointment integrity.
 -- Run with: supabase test db
 begin;
-select plan(28);
+select plan(31);
 
 -- Helpers to impersonate users ------------------------------------------------
 create or replace function test_as(p_uid text) returns void language plpgsql as $$
@@ -30,7 +30,7 @@ select is((select count(*) from public.clinics where id = :'CLINIC_B'), 0::bigin
 select is((select count(*) from public.appointments where clinic_id = :'CLINIC_B'), 0::bigint, 'A owner sees no appointments of clinic B');
 select is((select count(*) from public.patients where clinic_id = :'CLINIC_B'), 0::bigint, 'A owner sees no patients of clinic B');
 select is((select count(*) from public.doctors where clinic_id = :'CLINIC_B'), 0::bigint, 'A owner sees no doctors of clinic B');
-select is((select count(*) from public.clinic_whatsapp_secrets), 0::bigint, 'nobody can read WhatsApp secrets through the API');
+select throws_ok($$ select count(*) from public.clinic_whatsapp_secrets $$, '42501', null, 'WhatsApp secrets are not readable through the API at all');
 select is((select count(*) from public.whatsapp_messages where clinic_id = :'CLINIC_B'), 0::bigint, 'A owner sees no WhatsApp messages of clinic B');
 select ok((select count(*) from public.appointments where clinic_id = :'CLINIC_A') > 0, 'A owner sees own appointments');
 
@@ -94,6 +94,16 @@ select is((select count(*) from public.appointment_events e join public.appointm
   'booking is audited with the user as actor');
 select lives_ok($$ select public.cancel_appointment((select id from public.appointments where notes = 'pgTAP booking'), 'test') $$, 'receptionist cancels');
 select lives_ok($$ select public.book_appointment('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', (select doctor_id from t), (select p2 from t), (select slot from t)) $$, 'slot is free again after cancellation');
+
+-- ---------------------------------------------------------------------------
+-- 5. Outbound queue failure handling (as receptionist of clinic A)
+-- ---------------------------------------------------------------------------
+select lives_ok($$ select public.send_reminder_now((select id from public.appointments where notes = 'pgTAP booking' and status <> 'cancelled' union all select id from public.appointments where clinic_id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa' and status = 'scheduled' and starts_at > now() order by 1 limit 1)) $$,
+  'receptionist enqueues a reminder');
+select lives_ok($$ select public.fail_outbound_job((select id from public.whatsapp_outbound_jobs where clinic_id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa' order by created_at desc limit 1), 'pgTAP transient', true) $$,
+  'retryable failure is recorded');
+select is((select status::text from public.whatsapp_outbound_jobs where clinic_id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa' order by created_at desc limit 1), 'pending',
+  'retryable failure puts the job back to pending');
 
 select * from finish();
 rollback;

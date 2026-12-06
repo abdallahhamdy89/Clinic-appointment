@@ -199,7 +199,7 @@ unknown numbers escalate, out-of-range options re-prompt, tampered conversation 
 4. **Deploy functions** (JWT verification flags come from `supabase/config.toml`):
 
    ```bash
-   supabase deploy
+   supabase functions deploy
    ```
 
 5. **Point pg_cron at the worker.** Run once in the SQL editor:

@@ -226,9 +226,27 @@ unknown numbers escalate, out-of-range options re-prompt, tampered conversation 
    - reminders sent outside the 24-hour customer-service window must use an approved template:
      set the template name/language in the same tab (`reminder_template_name`).
 
-8. **Frontend**: build with `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_DEMO_LOGIN=false`
-   and host `dist/` on any static host (Vercel, Netlify, Cloudflare Pages). Add the host to
-   Supabase Auth → URL configuration.
+8. **Frontend (Cloudflare Workers static assets).** `wrangler.toml` is committed; it serves `dist/`
+   with single-page-app fallback. Create `.env.production.local` (gitignored) with the cloud values:
+
+   ```bash
+   printf 'VITE_SUPABASE_URL=https://<ref>.supabase.co\nVITE_SUPABASE_ANON_KEY=<anon or publishable key>\nVITE_DEMO_LOGIN=false\n' > .env.production.local
+   ```
+
+   ```bash
+   npx -y wrangler@latest login
+   ```
+
+   ```bash
+   npm run deploy:web
+   ```
+
+   The command prints the `*.workers.dev` URL. Any other static host works the same way: build with the
+   three `VITE_*` variables and serve `dist/` with SPA fallback.
+
+9. **Supabase Auth URL configuration** (dashboard → Authentication → URL Configuration): set the Site
+   URL to the deployed origin and add it to the redirect allow-list, otherwise password-reset e-mails
+   link to `localhost:3000`. Consider disabling public sign-ups until the self-signup flow exists.
 
 ---
 

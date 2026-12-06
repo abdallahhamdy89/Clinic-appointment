@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:db": "supabase test db",
-    "types": "supabase gen types typescript --local > src/lib/database.types.ts"
+    "types": "supabase gen types typescript --local > src/lib/database.types.ts",
+    "deploy:web": "npm run build && npx -y wrangler@latest deploy"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",

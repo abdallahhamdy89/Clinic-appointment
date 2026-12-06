@@ -43,6 +43,29 @@ secret; a wrong value makes the webhook answer 401 and Meta will show delivery f
 - Click **Verify and save**. Meta sends a GET; the function answers with the challenge.
 - Under **Webhook fields** click **Manage** and subscribe to **messages**. That one field carries inbound messages *and* delivery/read statuses.
 
+### 3a. Make sure *your* app is subscribed to the WhatsApp Business Account
+
+Configuring the callback URL is not enough: Meta only forwards events to apps that are subscribed to
+the WABA. Using the **Check test webhooks** panel on the API Setup page silently subscribes Meta's own
+"WA DevX Webhook Events 1P App" instead, so payloads show up in the browser and never reach your URL.
+Check and fix with the clinic's access token (replace `<WABA_ID>` and `<TOKEN>`):
+
+```bash
+curl -s -H "Authorization: Bearer <TOKEN>" https://graph.facebook.com/v21.0/<WABA_ID>/subscribed_apps
+```
+
+```bash
+curl -s -X POST -H "Authorization: Bearer <TOKEN>" https://graph.facebook.com/v21.0/<WABA_ID>/subscribed_apps
+```
+
+The token identifies your app, so the POST subscribes that app. Expected: `{"success":true}` and your
+app listed afterwards.
+
+### 3b. App secret ≠ access token
+
+The App Secret (App settings → Basic) is 32 hex characters. Access tokens start with `EAA`. Setting
+a token as `WHATSAPP_APP_SECRET` makes every webhook POST fail with 401 "invalid signature".
+
 ## 4. Durable access token (before going past the 24-hour test token)
 
 Business settings (<https://business.facebook.com/settings>) → **Users → System users** → Add
@@ -120,7 +143,8 @@ patient's reply reopens the 24-hour window.
 |---|---|
 | Meta "Verify and save" fails | verify token mismatch, or the function is not deployed (`supabase functions deploy`) |
 | Webhook POSTs return 503 | `WHATSAPP_APP_SECRET` not set |
-| Webhook POSTs return 401 | app secret belongs to a different Meta app |
+| Webhook POSTs return 401 | wrong value in `WHATSAPP_APP_SECRET` (an access token instead of the App Secret, or the secret of another Meta app) |
+| Meta shows the message in "Check test webhooks" but your URL is never called | your app is not subscribed to the WABA (§3a) |
 | Message arrives but nothing in Inbox | `Phone Number ID` in Settings → WhatsApp does not match the number that received it |
 | Outbound job `dead` with `cloud_api 401` | token expired (24-hour test token) or revoked → paste a new one |
 | `cloud_api 400 … (#131030)` | recipient not in the test number's allowed list |

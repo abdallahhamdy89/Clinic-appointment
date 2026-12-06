@@ -13,10 +13,11 @@ import { Tag } from '@/components/ui/StatusBadge'
 import { useToast } from '@/components/ui/Toast'
 import { credentialsKey, rpcErrorText, useCredentialsStatus } from './api'
 
-type Form = Pick<WaConfig, 'provider' | 'phone_number_id' | 'display_phone_number' | 'waba_id' | 'is_active'>
-const EMPTY: Form = { provider: 'mock', phone_number_id: '', display_phone_number: '', waba_id: '', is_active: true }
+type Form = Pick<WaConfig, 'provider' | 'phone_number_id' | 'display_phone_number' | 'waba_id' | 'is_active' | 'reminder_template_name' | 'reminder_template_language'>
+const EMPTY: Form = { provider: 'mock', phone_number_id: '', display_phone_number: '', waba_id: '', is_active: true, reminder_template_name: '', reminder_template_language: 'ar' }
 const toForm = (c: WaConfig | null): Form => c
-  ? { provider: c.provider, phone_number_id: c.phone_number_id ?? '', display_phone_number: c.display_phone_number ?? '', waba_id: c.waba_id ?? '', is_active: c.is_active }
+  ? { provider: c.provider, phone_number_id: c.phone_number_id ?? '', display_phone_number: c.display_phone_number ?? '', waba_id: c.waba_id ?? '', is_active: c.is_active,
+      reminder_template_name: c.reminder_template_name ?? '', reminder_template_language: c.reminder_template_language || 'ar' }
   : EMPTY
 
 export function WhatsAppTab() {
@@ -44,6 +45,8 @@ export function WhatsAppTab() {
       phone_number_id: form.phone_number_id?.trim() || null,
       display_phone_number: form.display_phone_number?.trim() || null,
       waba_id: form.waba_id?.trim() || null,
+      reminder_template_name: form.reminder_template_name?.trim() || null,
+      reminder_template_language: form.reminder_template_language?.trim() || 'ar',
     }, { onConflict: 'clinic_id' })
     setSaving(false)
     if (error) { toast(rpcErrorText(error, t), 'error'); return }
@@ -89,6 +92,17 @@ export function WhatsAppTab() {
             <Field label={t('whatsapp.config.wabaId')}>
               <Input value={form.waba_id ?? ''} onChange={(e) => set('waba_id', e.target.value)} dir="ltr" />
             </Field>
+            {form.provider === 'cloud_api' && (
+              <>
+                <Field label={t('whatsapp.config.templateName')}>
+                  <Input value={form.reminder_template_name ?? ''} onChange={(e) => set('reminder_template_name', e.target.value)} dir="ltr" placeholder="appointment_reminder" />
+                </Field>
+                <Field label={t('whatsapp.config.templateLanguage')}>
+                  <Input value={form.reminder_template_language ?? ''} onChange={(e) => set('reminder_template_language', e.target.value)} dir="ltr" placeholder="ar" />
+                </Field>
+                <p className="col-span-full text-sm text-mut">{t('whatsapp.config.templateHint')}</p>
+              </>
+            )}
             <div className="col-span-full">
               <Checkbox label={t('whatsapp.config.active')} checked={form.is_active} onChange={(e) => set('is_active', e.target.checked)} />
             </div>

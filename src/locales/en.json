@@ -97,7 +97,9 @@
       "phoneNumberId": "Phone Number ID", "displayPhone": "Display phone number", "wabaId": "WhatsApp Business Account ID",
       "token": "Access token", "tokenHint": "Stored server-side only and never shown again.", "tokenSet": "Access token saved",
       "tokenMissing": "No access token saved yet", "webhookUrl": "Webhook URL", "webhookHint": "Enter this URL in your Meta app settings together with the verify token configured on the functions server.",
-      "active": "Enable sending", "saved": "WhatsApp settings saved"
+      "active": "Enable sending", "saved": "WhatsApp settings saved",
+      "templateName": "Reminder template name", "templateLanguage": "Template language code",
+      "templateHint": "Meta requires an approved template for messages sent more than 24 hours after the patient last wrote. Body variables, in order: 1 = patient name, 2 = doctor name, 3 = date and time. Leave empty to send reminders as plain text (only works inside the 24-hour window)."
     }
   },
   "settings": {

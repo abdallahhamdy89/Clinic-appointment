@@ -1,0 +1,122 @@
+{
+  "app": { "name": "Clinic SaaS", "tagline": "Appointments and WhatsApp reminders for clinics" },
+  "common": {
+    "save": "Save", "cancel": "Cancel", "close": "Close", "delete": "Delete", "edit": "Edit", "add": "Add",
+    "search": "Search", "loading": "Loading…", "noData": "No data", "actions": "Actions",
+    "yes": "Yes", "no": "No", "all": "All", "today": "Today", "tomorrow": "Tomorrow", "back": "Back",
+    "next": "Next", "prev": "Previous", "confirm": "Confirm", "optional": "optional", "required": "required",
+    "active": "Active", "inactive": "Inactive", "name": "Name", "phone": "Phone", "email": "Email",
+    "notes": "Notes", "status": "Status", "date": "Date", "time": "Time", "duration": "Duration",
+    "minutes": "minutes", "minutesShort": "min", "doctor": "Doctor", "patient": "Patient", "language": "Language",
+    "arabic": "العربية", "english": "English", "saved": "Saved", "error": "Something went wrong", "retry": "Retry",
+    "refresh": "Refresh", "view": "View", "details": "Details", "new": "New", "none": "—", "role": "Role",
+    "copy": "Copy", "copied": "Copied", "demo": "Demo", "logout": "Log out", "settings": "Settings",
+    "weekdays": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    "weekdaysShort": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+    "from": "From", "to": "To", "closed": "Closed", "open": "Open", "unsavedWarning": "You have unsaved changes"
+  },
+  "nav": {
+    "dashboard": "Dashboard", "calendar": "Calendar", "appointments": "Appointments", "doctors": "Doctors",
+    "patients": "Patients", "whatsapp": "WhatsApp", "settings": "Settings", "switchClinic": "Switch clinic"
+  },
+  "auth": {
+    "signIn": "Sign in", "email": "Email", "password": "Password", "signingIn": "Signing in…",
+    "invalid": "Invalid email or password", "demoLogin": "Log in to the demo clinic",
+    "demoHint": "Fully synthetic data. No real WhatsApp number required.", "noClinic": "Your account is not linked to a clinic yet.",
+    "noClinicHint": "Ask your clinic admin to add you, or create a new clinic.", "createClinic": "Create a clinic",
+    "clinicName": "Clinic name", "clinicNameAr": "Clinic name (Arabic)", "slug": "Identifier (lowercase letters)", "timezone": "Timezone"
+  },
+  "roles": { "owner": "Owner", "admin": "Admin", "receptionist": "Receptionist", "doctor": "Doctor" },
+  "status": {
+    "scheduled": "Scheduled", "pending_confirmation": "Pending confirmation", "confirmed": "Confirmed",
+    "cancelled": "Cancelled", "completed": "Completed", "no_show": "No-show"
+  },
+  "dashboard": {
+    "title": "Today", "todayAppointments": "Today's appointments", "confirmed": "Confirmed", "pending": "Pending confirmation",
+    "cancelled": "Cancelled", "noShow": "No-shows", "completed": "Completed", "upcoming7": "Next 7 days",
+    "pendingConfirmations": "Pending confirmations", "last30": "Last 30 days", "noShowRate": "No-show rate",
+    "cancelRate": "Cancellation rate", "todaySchedule": "Today's schedule", "nextUp": "Next up", "noAppointmentsToday": "No appointments today.",
+    "escalated": "Conversations needing attention", "viewInbox": "Open inbox", "statusBreakdown": "Status breakdown (7 days)"
+  },
+  "doctors": {
+    "title": "Doctors", "add": "Add doctor", "edit": "Edit doctor", "specialty": "Specialty",
+    "appointmentMinutes": "Appointment length (minutes)", "workingHours": "Working hours", "color": "Calendar colour",
+    "noDoctors": "No doctors yet.", "addWindow": "Add window", "noHours": "No working hours set",
+    "planLimit": "You reached the maximum number of doctors for your plan.", "deactivate": "Deactivate", "activate": "Activate",
+    "hoursHint": "Days and time windows when the doctor sees patients. Appointments outside them are not booked automatically.",
+    "overlap": "Windows overlap on the same day"
+  },
+  "patients": {
+    "title": "Patients", "add": "Add patient", "edit": "Edit patient", "history": "Appointment history",
+    "noPatients": "No patients yet.", "phoneHint": "International format, e.g. +201001234567",
+    "phoneInvalid": "Phone must be in international format like +201001234567", "duplicatePhone": "Another patient already has this phone number",
+    "preferredLanguage": "Message language", "optOut": "Opted out of WhatsApp messages", "noHistory": "No past appointments.",
+    "lastVisit": "Last visit", "upcoming": "Upcoming", "searchPlaceholder": "Search by name or phone", "book": "Book appointment"
+  },
+  "appointments": {
+    "title": "Appointments", "new": "New appointment", "edit": "Edit appointment", "reschedule": "Reschedule", "cancel": "Cancel appointment",
+    "cancelReason": "Cancellation reason", "cancelConfirm": "Cancel this appointment? The slot will be released for other patients.",
+    "markCompleted": "Mark completed", "markNoShow": "Mark no-show", "markConfirmed": "Confirm", "markScheduled": "Back to scheduled",
+    "availableSlots": "Available times", "noSlots": "No available times on this day.", "pickSlot": "Pick a time",
+    "slotTaken": "That time is already booked for this doctor.", "outsideHours": "That time is outside the doctor's or clinic's hours.",
+    "pastTime": "Cannot book in the past.", "created": "Appointment created", "updated": "Appointment updated", "cancelled": "Appointment cancelled",
+    "rescheduled": "Appointment rescheduled", "selectPatient": "Select patient", "newPatient": "New patient", "selectDoctor": "Select doctor",
+    "sendReminder": "Send WhatsApp reminder now", "reminderSent": "Reminder queued for sending", "history": "Change history",
+    "filterStatus": "Filter by status", "filterDoctor": "Filter by doctor", "range": "Range", "upcoming": "Upcoming", "past": "Past",
+    "customTime": "Custom time", "overrideHours": "Allow outside working hours", "noAppointments": "No matching appointments.",
+    "source": { "reception": "Reception", "whatsapp": "WhatsApp", "demo": "Demo", "system": "System" },
+    "events": {
+      "created": "Appointment created", "status_changed": "Status changed", "rescheduled": "Time changed",
+      "cancelled": "Cancelled", "updated": "Details updated"
+    },
+    "actor": { "user": "Staff", "patient": "Patient via WhatsApp", "system": "System" }
+  },
+  "calendar": {
+    "title": "Calendar", "day": "Day", "week": "Week", "allDoctors": "All doctors", "noWorkingHours": "Off",
+    "clickToBook": "Click an empty time to book", "dragHint": "Click an appointment to view or change it"
+  },
+  "whatsapp": {
+    "title": "WhatsApp", "inbox": "Conversations", "simulator": "Patient simulator", "noConversations": "No conversations yet.",
+    "escalated": "Needs attention", "awaiting": "Awaiting reply", "idle": "Done", "reply": "Type a reply…", "send": "Send",
+    "resolve": "Mark handled", "resolved": "Conversation resolved", "state": {
+      "idle": "No pending action", "awaiting_confirmation": "Waiting for patient confirmation", "awaiting_reschedule_choice": "Waiting for time choice",
+      "awaiting_reschedule_confirm": "Waiting to confirm new time", "escalated": "Escalated to clinic staff"
+    },
+    "msgStatus": { "queued": "Queued", "sent": "Sent", "delivered": "Delivered", "read": "Read", "failed": "Failed", "received": "Received" },
+    "kind": { "reminder": "Reminder", "reply": "Auto reply", "manual": "Staff reply", "escalation": "Escalation", "inbound": "Inbound", "text": "Message" },
+    "sim": {
+      "title": "Simulate a patient conversation", "hint": "This simulator uses the mock WhatsApp provider: nothing is really sent, but everything is recorded in the database exactly as in production.",
+      "pickAppointment": "Pick an upcoming appointment", "sendReminder": "Send reminder", "patientSays": "Message from patient", "quick": "Quick replies",
+      "quickConfirm": "Yes, confirm", "quickCancel": "Cancel my appointment", "quickReschedule": "I need another time", "quickQuestion": "Does the doctor see children?",
+      "runWorker": "Run send queue", "workerRan": "Processed {{count}} messages", "reset": "Reset demo data",
+      "resetConfirm": "All demo clinic data will be deleted and regenerated. Continue?", "resetDone": "Demo data has been reset",
+      "phoneOnly": "The simulator only works for clinics using the mock provider.", "typing": "System is replying…"
+    },
+    "config": {
+      "title": "WhatsApp settings", "provider": "Provider", "mock": "Mock (no real sending)", "cloud_api": "WhatsApp Cloud API",
+      "phoneNumberId": "Phone Number ID", "displayPhone": "Display phone number", "wabaId": "WhatsApp Business Account ID",
+      "token": "Access token", "tokenHint": "Stored server-side only and never shown again.", "tokenSet": "Access token saved",
+      "tokenMissing": "No access token saved yet", "webhookUrl": "Webhook URL", "webhookHint": "Enter this URL in your Meta app settings together with the verify token configured on the functions server.",
+      "active": "Enable sending", "saved": "WhatsApp settings saved"
+    }
+  },
+  "settings": {
+    "title": "Settings", "clinic": "Clinic profile", "hours": "Business hours", "reminders": "Reminders", "whatsapp": "WhatsApp",
+    "team": "Team", "plan": "Plan & usage", "demo": "Demo mode",
+    "clinicName": "Clinic name", "clinicNameAr": "Arabic name", "address": "Address", "timezone": "Timezone",
+    "defaultLocale": "Default language", "defaultDuration": "Default appointment length", "slotStep": "Calendar time step",
+    "leadTime": "Minimum lead time for WhatsApp bookings (minutes)", "remindersEnabled": "Enable WhatsApp reminders", "reminderHours": "Send reminder this many hours before (hours)",
+    "reminderHoursHint": "Multiple values allowed, comma separated, e.g. 24, 2", "reminderWindow": "Send window (minutes)",
+    "reminderWindowHint": "If a reminder is overdue by more than this, it is skipped.", "lookahead": "Days to look ahead when rescheduling",
+    "maxOptions": "Number of alternative times offered", "waLanguage": "WhatsApp message language", "escalationNote": "Note sent to the patient when escalating to staff",
+    "addMember": "Add member", "memberEmail": "User email (must already have an account)", "memberAdded": "Member added", "memberNotFound": "No user with that email",
+    "removeMember": "Remove", "you": "you", "planUsage": "Usage this month", "messagesSent": "Messages sent", "messagesReceived": "Messages received",
+    "aiCalls": "AI classifications", "doctorsUsed": "Active doctors", "features": "Features", "trialEnds": "Trial ends",
+    "billingSoon": "Billing will be added later. Plans currently define limits only.", "demoBadge": "This is a demo clinic with synthetic data.",
+    "resetDemo": "Reset demo data", "businessHoursHint": "When the clinic is open. Doctor hours are constrained by these."
+  },
+  "errors": {
+    "forbidden": "You are not allowed to do that.", "slot_taken": "That time is already booked.", "outside_working_hours": "Outside working hours.",
+    "plan_limit": "You exceeded your current plan limits.", "whatsapp_not_configured": "WhatsApp is not configured for this clinic.", "generic": "Unexpected error. Please try again."
+  }
+}

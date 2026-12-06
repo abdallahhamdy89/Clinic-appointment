@@ -1,0 +1,9 @@
+{
+  "imports": {
+    "npm:@supabase/supabase-js@2": "npm:@supabase/supabase-js@2",
+    "npm:@anthropic-ai/sdk": "npm:@anthropic-ai/sdk",
+    "npm:@anthropic-ai/sdk/helpers/zod": "npm:@anthropic-ai/sdk/helpers/zod",
+    "npm:zod": "npm:zod"
+  },
+  "compilerOptions": { "strict": true }
+}

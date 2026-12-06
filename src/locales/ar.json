@@ -1,0 +1,122 @@
+{
+  "app": { "name": "عيادتك", "tagline": "إدارة المواعيد وتذكيرات واتساب للعيادات" },
+  "common": {
+    "save": "حفظ", "cancel": "إلغاء", "close": "إغلاق", "delete": "حذف", "edit": "تعديل", "add": "إضافة",
+    "search": "بحث", "loading": "جاري التحميل…", "noData": "لا توجد بيانات", "actions": "إجراءات",
+    "yes": "نعم", "no": "لا", "all": "الكل", "today": "اليوم", "tomorrow": "غدًا", "back": "رجوع",
+    "next": "التالي", "prev": "السابق", "confirm": "تأكيد", "optional": "اختياري", "required": "مطلوب",
+    "active": "نشط", "inactive": "موقوف", "name": "الاسم", "phone": "رقم الهاتف", "email": "البريد الإلكتروني",
+    "notes": "ملاحظات", "status": "الحالة", "date": "التاريخ", "time": "الوقت", "duration": "المدة",
+    "minutes": "دقيقة", "minutesShort": "د", "doctor": "الطبيب", "patient": "المريض", "language": "اللغة",
+    "arabic": "العربية", "english": "English", "saved": "تم الحفظ", "error": "حدث خطأ", "retry": "إعادة المحاولة",
+    "refresh": "تحديث", "view": "عرض", "details": "التفاصيل", "new": "جديد", "none": "—", "role": "الدور",
+    "copy": "نسخ", "copied": "تم النسخ", "demo": "تجريبي", "logout": "خروج", "settings": "الإعدادات",
+    "weekdays": ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"],
+    "weekdaysShort": ["أحد", "اثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة", "سبت"],
+    "from": "من", "to": "إلى", "closed": "مغلق", "open": "مفتوح", "unsavedWarning": "لديك تغييرات غير محفوظة"
+  },
+  "nav": {
+    "dashboard": "الرئيسية", "calendar": "التقويم", "appointments": "المواعيد", "doctors": "الأطباء",
+    "patients": "المرضى", "whatsapp": "واتساب", "settings": "الإعدادات", "switchClinic": "تبديل العيادة"
+  },
+  "auth": {
+    "signIn": "تسجيل الدخول", "email": "البريد الإلكتروني", "password": "كلمة المرور", "signingIn": "جاري الدخول…",
+    "invalid": "البريد الإلكتروني أو كلمة المرور غير صحيحة", "demoLogin": "الدخول إلى العيادة التجريبية",
+    "demoHint": "بيانات تجريبية بالكامل، لا تحتاج إلى رقم واتساب حقيقي.", "noClinic": "حسابك غير مرتبط بأي عيادة بعد.",
+    "noClinicHint": "اطلب من مدير العيادة إضافتك، أو أنشئ عيادة جديدة.", "createClinic": "إنشاء عيادة جديدة",
+    "clinicName": "اسم العيادة", "clinicNameAr": "اسم العيادة بالعربية", "slug": "المعرّف (حروف إنجليزية)", "timezone": "المنطقة الزمنية"
+  },
+  "roles": { "owner": "مالك", "admin": "مدير", "receptionist": "موظف استقبال", "doctor": "طبيب" },
+  "status": {
+    "scheduled": "مجدول", "pending_confirmation": "بانتظار التأكيد", "confirmed": "مؤكد",
+    "cancelled": "ملغي", "completed": "تم", "no_show": "لم يحضر"
+  },
+  "dashboard": {
+    "title": "لوحة اليوم", "todayAppointments": "مواعيد اليوم", "confirmed": "مؤكدة", "pending": "بانتظار التأكيد",
+    "cancelled": "ملغاة", "noShow": "لم يحضروا", "completed": "تمت", "upcoming7": "خلال 7 أيام",
+    "pendingConfirmations": "تأكيدات معلقة", "last30": "آخر 30 يومًا", "noShowRate": "نسبة عدم الحضور",
+    "cancelRate": "نسبة الإلغاء", "todaySchedule": "جدول اليوم", "nextUp": "القادم", "noAppointmentsToday": "لا توجد مواعيد اليوم.",
+    "escalated": "محادثات تحتاج تدخل", "viewInbox": "فتح صندوق الوارد", "statusBreakdown": "توزيع الحالات (7 أيام)"
+  },
+  "doctors": {
+    "title": "الأطباء", "add": "إضافة طبيب", "edit": "تعديل بيانات الطبيب", "specialty": "التخصص",
+    "appointmentMinutes": "مدة الكشف (دقيقة)", "workingHours": "مواعيد العمل", "color": "اللون في التقويم",
+    "noDoctors": "لم تتم إضافة أطباء بعد.", "addWindow": "إضافة فترة", "noHours": "لا توجد مواعيد عمل محددة",
+    "planLimit": "وصلت للحد الأقصى من الأطباء في خطتك الحالية.", "deactivate": "إيقاف", "activate": "تفعيل",
+    "hoursHint": "حدد الأيام والفترات التي يستقبل فيها الطبيب المرضى. المواعيد خارج هذه الفترات لا تُحجز تلقائيًا.",
+    "overlap": "الفترات متداخلة في نفس اليوم"
+  },
+  "patients": {
+    "title": "المرضى", "add": "إضافة مريض", "edit": "تعديل بيانات المريض", "history": "سجل المواعيد",
+    "noPatients": "لم تتم إضافة مرضى بعد.", "phoneHint": "بصيغة دولية، مثال: +201001234567",
+    "phoneInvalid": "رقم الهاتف يجب أن يكون بصيغة دولية مثل +201001234567", "duplicatePhone": "يوجد مريض آخر بنفس رقم الهاتف",
+    "preferredLanguage": "لغة الرسائل", "optOut": "لا يرغب في رسائل واتساب", "noHistory": "لا توجد مواعيد سابقة.",
+    "lastVisit": "آخر زيارة", "upcoming": "موعد قادم", "searchPlaceholder": "ابحث بالاسم أو رقم الهاتف", "book": "حجز موعد"
+  },
+  "appointments": {
+    "title": "المواعيد", "new": "موعد جديد", "edit": "تعديل الموعد", "reschedule": "تغيير الموعد", "cancel": "إلغاء الموعد",
+    "cancelReason": "سبب الإلغاء", "cancelConfirm": "هل تريد إلغاء هذا الموعد؟ سيتم تحرير الوقت للمرضى الآخرين.",
+    "markCompleted": "تم الكشف", "markNoShow": "لم يحضر", "markConfirmed": "تأكيد", "markScheduled": "إعادة إلى مجدول",
+    "availableSlots": "الأوقات المتاحة", "noSlots": "لا توجد أوقات متاحة في هذا اليوم.", "pickSlot": "اختر وقتًا",
+    "slotTaken": "هذا الوقت محجوز بالفعل لهذا الطبيب.", "outsideHours": "هذا الوقت خارج مواعيد عمل الطبيب أو العيادة.",
+    "pastTime": "لا يمكن الحجز في وقت مضى.", "created": "تم إنشاء الموعد", "updated": "تم تحديث الموعد", "cancelled": "تم إلغاء الموعد",
+    "rescheduled": "تم تغيير الموعد", "selectPatient": "اختر المريض", "newPatient": "مريض جديد", "selectDoctor": "اختر الطبيب",
+    "sendReminder": "إرسال تذكير واتساب الآن", "reminderSent": "تم وضع التذكير في قائمة الإرسال", "history": "سجل التغييرات",
+    "filterStatus": "تصفية بالحالة", "filterDoctor": "تصفية بالطبيب", "range": "الفترة", "upcoming": "القادمة", "past": "السابقة",
+    "customTime": "وقت مخصص", "overrideHours": "السماح خارج مواعيد العمل", "noAppointments": "لا توجد مواعيد مطابقة.",
+    "source": { "reception": "الاستقبال", "whatsapp": "واتساب", "demo": "تجريبي", "system": "النظام" },
+    "events": {
+      "created": "تم إنشاء الموعد", "status_changed": "تغيرت الحالة", "rescheduled": "تم تغيير الوقت",
+      "cancelled": "تم الإلغاء", "updated": "تم تعديل البيانات"
+    },
+    "actor": { "user": "موظف", "patient": "المريض عبر واتساب", "system": "النظام" }
+  },
+  "calendar": {
+    "title": "التقويم", "day": "يوم", "week": "أسبوع", "allDoctors": "كل الأطباء", "noWorkingHours": "لا يعمل",
+    "clickToBook": "اضغط على وقت فارغ للحجز", "dragHint": "اضغط على موعد لعرض التفاصيل أو تغييره"
+  },
+  "whatsapp": {
+    "title": "واتساب", "inbox": "المحادثات", "simulator": "محاكي المريض", "noConversations": "لا توجد محادثات بعد.",
+    "escalated": "يحتاج تدخل", "awaiting": "بانتظار رد", "idle": "مكتمل", "reply": "اكتب ردًا…", "send": "إرسال",
+    "resolve": "تم التعامل", "resolved": "تم إغلاق المحادثة", "state": {
+      "idle": "لا يوجد إجراء معلق", "awaiting_confirmation": "بانتظار تأكيد المريض", "awaiting_reschedule_choice": "بانتظار اختيار وقت",
+      "awaiting_reschedule_confirm": "بانتظار تأكيد الوقت الجديد", "escalated": "محوّل لفريق العيادة"
+    },
+    "msgStatus": { "queued": "في الانتظار", "sent": "أُرسلت", "delivered": "وصلت", "read": "قُرئت", "failed": "فشلت", "received": "واردة" },
+    "kind": { "reminder": "تذكير", "reply": "رد تلقائي", "manual": "رد يدوي", "escalation": "تحويل", "inbound": "وارد", "text": "رسالة" },
+    "sim": {
+      "title": "محاكاة محادثة مريض", "hint": "يعمل هذا المحاكي بمزود واتساب التجريبي: لا تُرسل أي رسائل حقيقية، لكن كل ما يحدث يُسجَّل في قاعدة البيانات تمامًا كالإنتاج.",
+      "pickAppointment": "اختر موعدًا قادمًا", "sendReminder": "إرسال التذكير", "patientSays": "رسالة من المريض", "quick": "ردود سريعة",
+      "quickConfirm": "نعم أكد", "quickCancel": "ألغي الموعد", "quickReschedule": "عايز أغير الميعاد", "quickQuestion": "هل الدكتور بيكشف أطفال؟",
+      "runWorker": "تشغيل قائمة الإرسال", "workerRan": "تمت معالجة {{count}} رسالة", "reset": "إعادة ضبط البيانات التجريبية",
+      "resetConfirm": "سيتم حذف كل بيانات العيادة التجريبية وإعادة إنشائها. متابعة؟", "resetDone": "تمت إعادة ضبط البيانات التجريبية",
+      "phoneOnly": "يمكن تشغيل المحاكي فقط للعيادات التي تستخدم المزود التجريبي.", "typing": "النظام يرد…"
+    },
+    "config": {
+      "title": "إعدادات واتساب", "provider": "المزود", "mock": "تجريبي (بدون إرسال حقيقي)", "cloud_api": "WhatsApp Cloud API",
+      "phoneNumberId": "Phone Number ID", "displayPhone": "رقم الواتساب المعروض", "wabaId": "WhatsApp Business Account ID",
+      "token": "رمز الوصول (Access Token)", "tokenHint": "يُحفظ على الخادم فقط ولا يُعرض مرة أخرى.", "tokenSet": "تم حفظ رمز الوصول",
+      "tokenMissing": "لم يتم حفظ رمز وصول بعد", "webhookUrl": "رابط الويبهوك", "webhookHint": "أدخل هذا الرابط في إعدادات تطبيق Meta مع رمز التحقق المعرّف في خادم الدوال.",
+      "active": "تفعيل الإرسال", "saved": "تم حفظ إعدادات واتساب"
+    }
+  },
+  "settings": {
+    "title": "الإعدادات", "clinic": "بيانات العيادة", "hours": "مواعيد العمل", "reminders": "التذكيرات", "whatsapp": "واتساب",
+    "team": "الفريق", "plan": "الخطة والاستخدام", "demo": "الوضع التجريبي",
+    "clinicName": "اسم العيادة", "clinicNameAr": "الاسم بالعربية", "address": "العنوان", "timezone": "المنطقة الزمنية",
+    "defaultLocale": "اللغة الافتراضية", "defaultDuration": "مدة الكشف الافتراضية", "slotStep": "خطوة الأوقات في التقويم",
+    "leadTime": "أقل مدة قبل الحجز عبر واتساب (دقيقة)", "remindersEnabled": "تفعيل تذكيرات واتساب", "reminderHours": "إرسال التذكير قبل الموعد بـ (ساعات)",
+    "reminderHoursHint": "يمكن إدخال أكثر من قيمة مفصولة بفاصلة، مثال: 24, 2", "reminderWindow": "نافذة الإرسال (دقيقة)",
+    "reminderWindowHint": "إذا فات وقت التذكير بأكثر من هذه المدة فلن يُرسل.", "lookahead": "عدد الأيام المقترحة عند تغيير الموعد",
+    "maxOptions": "عدد الأوقات البديلة المقترحة", "waLanguage": "لغة رسائل واتساب", "escalationNote": "ملاحظة تُرسل للمريض عند التحويل لفريق العيادة",
+    "addMember": "إضافة عضو", "memberEmail": "بريد المستخدم (يجب أن يكون مسجلاً)", "memberAdded": "تمت إضافة العضو", "memberNotFound": "لا يوجد مستخدم بهذا البريد",
+    "removeMember": "إزالة", "you": "أنت", "planUsage": "الاستخدام هذا الشهر", "messagesSent": "رسائل مُرسلة", "messagesReceived": "رسائل واردة",
+    "aiCalls": "تصنيفات ذكاء اصطناعي", "doctorsUsed": "الأطباء النشطون", "features": "المزايا", "trialEnds": "تنتهي الفترة التجريبية",
+    "billingSoon": "الفوترة ستُضاف لاحقًا. الخطط الحالية تحدد الحدود فقط.", "demoBadge": "هذه عيادة تجريبية ببيانات اصطناعية.",
+    "resetDemo": "إعادة ضبط البيانات التجريبية", "businessHoursHint": "أوقات فتح العيادة. مواعيد الأطباء تُقيَّد بهذه الأوقات."
+  },
+  "errors": {
+    "forbidden": "ليس لديك صلاحية لهذا الإجراء.", "slot_taken": "هذا الوقت محجوز بالفعل.", "outside_working_hours": "الوقت خارج مواعيد العمل.",
+    "plan_limit": "تجاوزت حدود خطتك الحالية.", "whatsapp_not_configured": "لم يتم إعداد واتساب لهذه العيادة.", "generic": "حدث خطأ غير متوقع. حاول مرة أخرى."
+  }
+}
